@@ -2,11 +2,9 @@ const C = window.INVITE, $ = s => document.querySelector(s);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
-const text = { ...C, parent0: C.parents?.[0], parent1: C.parents?.[1], sign: `${C.groom} & ${C.bride}` };
-$(".hosts").hidden = !C.parents;
+const text = { ...C, sign: `${C.groom} & ${C.bride}` };
 document.querySelectorAll("[data-t]").forEach(e => { if (text[e.dataset.t]) e.textContent = text[e.dataset.t]; });
 document.title = text.sign;
-$("#mapframe").src = C.mapEmbed;
 
 // opening
 const intro = $("#intro"), music = $("#music"), sound = $("#sound");
