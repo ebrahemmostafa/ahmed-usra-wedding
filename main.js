@@ -2,12 +2,31 @@ const C = window.INVITE, $ = s => document.querySelector(s);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
-const text = { ...C, parent0: C.parents?.[0], parent1: C.parents?.[1] };
 $(".hosts").hidden = !C.parents;
-document.querySelectorAll("[data-t]").forEach(e => { if (text[e.dataset.t]) e.textContent = text[e.dataset.t]; });
-document.title = `${C.groom} & ${C.bride}`;
 $("#map").href = C.mapUrl;
-$("#mapframe").src = C.mapEmbed;
+
+// language: English is what index.html already says, Arabic comes from ar.js
+const EN = { play: "Play music", pause: "Pause music", preview: "Preview only: this reply was not sent.", sending: "Sending…", sent: "Thank you. Your reply has reached us.", failed: "Your reply didn't go through. Please try again." };
+const AR = { ...window.ARABIC, and: "و" };
+const slots = [["i", "textContent"], ["label", "ariaLabel"], ["alt", "alt"], ["title", "title"]];
+for (const [k, prop] of slots) document.querySelectorAll(`[data-${k}]`).forEach(e => { EN[e.dataset[k]] = e[prop]; });
+let lang, statusKey = "";
+const t = k => (lang === "ar" ? AR : EN)[k] ?? EN[k];
+const num = n => lang === "ar" ? String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : String(n);
+const say = k => { statusKey = k; $("#status").textContent = k && t(k); };
+function setLang(to) {
+  lang = to === "ar" ? "ar" : "en";
+  const ar = lang === "ar", d = { ...C, ...(ar && C.ar) };
+  Object.assign(document.documentElement, { lang, dir: ar ? "rtl" : "ltr" });
+  Object.assign(d, { parent0: d.parents?.[0], parent1: d.parents?.[1], sign: ar ? `${d.groom} و${d.bride}` : `${d.groom} & ${d.bride}` });
+  document.querySelectorAll("[data-t]").forEach(e => { if (d[e.dataset.t]) e.textContent = d[e.dataset.t]; });
+  for (const [k, prop] of slots) document.querySelectorAll(`[data-${k}]`).forEach(e => { e[prop] = t(e.dataset[k]); });
+  document.querySelectorAll("option").forEach(o => { o.textContent = num(o.value); });
+  document.title = d.sign;
+  Object.assign($("#lang"), { textContent: ar ? "English" : "العربية", lang: ar ? "en" : "ar" });
+  const f = $("#mapframe"), n = f.cloneNode(); n.src = d.mapEmbed; f.replaceWith(n); // a new frame keeps the Back button clean
+  say(statusKey); tick(); labelSound();
+}
 
 // opening
 const intro = $("#intro"), music = $("#music"), sound = $("#sound");
@@ -41,9 +60,9 @@ $("#open").onclick = () => {
 async function setMusic(on) {
   music.volume = .6;
   if (on) { try { await music.play(); } catch { on = false; } } else music.pause();
-  sound.setAttribute("aria-pressed", on);
-  sound.setAttribute("aria-label", on ? "Pause music" : "Play music");
+  sound.setAttribute("aria-pressed", on); labelSound();
 }
+function labelSound() { sound.ariaLabel = t(sound.getAttribute("aria-pressed") === "true" ? "pause" : "play"); }
 sound.onclick = () => setMusic(music.paused);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && !music.paused) { music.pause(); music.dataset.resume = 1; }
@@ -54,9 +73,16 @@ document.addEventListener("visibilitychange", () => {
 const cells = Object.fromEntries([...document.querySelectorAll("[data-c]")].map(e => [e.dataset.c, e]));
 function tick() {
   const m = Math.max(0, Math.floor((new Date(C.dateISO) - Date.now()) / 6e4));
-  cells.d.textContent = Math.floor(m / 1440); cells.h.textContent = Math.floor(m / 60) % 24; cells.m.textContent = m % 60;
+  cells.d.textContent = num(Math.floor(m / 1440)); cells.h.textContent = num(Math.floor(m / 60) % 24); cells.m.textContent = num(m % 60);
 }
-tick(); setInterval(tick, 10000);
+setInterval(tick, 10000);
+
+// a link ending in ?lang=ar opens in Arabic; otherwise the guest's last choice
+let saved; try { saved = localStorage.lang; } catch {}
+setLang(new URLSearchParams(location.search).get("lang") || saved || C.startLang);
+$("#lang").onclick = () => { setLang(lang === "ar" ? "en" : "ar"); try { localStorage.lang = lang; } catch {} };
+let lastY = 0; // the button steps aside while reading down
+addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - lastY) < 6) return; $("#lang").classList.toggle("away", y > lastY && y > 120); lastY = y; }, { passive: true });
 
 // sections rise in
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
@@ -85,13 +111,13 @@ if (!still) { let t = performance.now(); requestAnimationFrame(function loop(n) 
 // replies
 $("#form").onsubmit = async e => {
   e.preventDefault();
-  const s = $("#status"), b = e.target.querySelector("button");
-  if (!C.rsvpEndpoint) { s.textContent = "Preview only: this reply was not sent."; return; }
-  b.disabled = true; s.textContent = "Sending…";
+  const b = e.target.querySelector("button");
+  if (!C.rsvpEndpoint) return say("preview");
+  b.disabled = true; say("sending");
   try {
     const r = await fetch(C.rsvpEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(e.target) });
     if (!r.ok) throw 0;
-    s.textContent = "Thank you. Your reply has reached us."; e.target.reset();
-  } catch { s.textContent = "Your reply didn't go through. Please try again."; }
+    say("sent"); e.target.reset();
+  } catch { say("failed"); }
   b.disabled = false;
 };
