@@ -2,7 +2,7 @@ const C = window.INVITE, $ = s => document.querySelector(s);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
-const text = { ...C, sign: `${C.groom} & ${C.bride}` };
+const text = { ...C, sign: `${C.groom} & ${C.bride}`, whenLine: `${C.day}, ${C.date} ${C.month} ${C.year} · ${C.time}` };
 document.querySelectorAll("[data-t]").forEach(e => { if (text[e.dataset.t]) e.textContent = text[e.dataset.t]; });
 document.title = text.sign;
 
@@ -46,14 +46,6 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && !music.paused) { music.pause(); music.dataset.resume = 1; }
   else if (!document.hidden && music.dataset.resume) { delete music.dataset.resume; setMusic(true); }
 });
-
-// countdown
-const cells = Object.fromEntries([...document.querySelectorAll("[data-c]")].map(e => [e.dataset.c, e]));
-function tick() {
-  const m = Math.max(0, Math.floor((new Date(C.dateISO) - Date.now()) / 6e4));
-  cells.d.textContent = Math.floor(m / 1440); cells.h.textContent = Math.floor(m / 60) % 24; cells.m.textContent = m % 60;
-}
-tick(); setInterval(tick, 10000);
 
 // sections rise in
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
