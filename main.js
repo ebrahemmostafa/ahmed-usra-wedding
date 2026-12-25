@@ -6,14 +6,13 @@ $(".hosts").hidden = !C.parents;
 $("#map").href = C.mapUrl;
 
 // language: English is what index.html already says, Arabic comes from ar.js
-const EN = { play: "Play music", pause: "Pause music", preview: "Preview only: this reply was not sent.", sending: "Sending…", sent: "Thank you. Your reply has reached us.", failed: "Your reply didn't go through. Please try again." };
+const EN = { play: "Play music", pause: "Pause music" };
 const AR = { ...window.ARABIC, and: "و" };
 const slots = [["i", "textContent"], ["label", "ariaLabel"], ["alt", "alt"], ["title", "title"]];
 for (const [k, prop] of slots) document.querySelectorAll(`[data-${k}]`).forEach(e => { EN[e.dataset[k]] = e[prop]; });
-let lang, statusKey = "";
+let lang;
 const t = k => (lang === "ar" ? AR : EN)[k] ?? EN[k];
 const num = n => lang === "ar" ? String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : String(n);
-const say = k => { statusKey = k; $("#status").textContent = k && t(k); };
 function setLang(to) {
   lang = to === "ar" ? "ar" : "en";
   const ar = lang === "ar", d = { ...C, ...(ar && C.ar) };
@@ -21,11 +20,10 @@ function setLang(to) {
   Object.assign(d, { parent0: d.parents?.[0], parent1: d.parents?.[1], sign: ar ? `${d.groom} و${d.bride}` : `${d.groom} & ${d.bride}` });
   document.querySelectorAll("[data-t]").forEach(e => { if (d[e.dataset.t]) e.textContent = d[e.dataset.t]; });
   for (const [k, prop] of slots) document.querySelectorAll(`[data-${k}]`).forEach(e => { e[prop] = t(e.dataset[k]); });
-  document.querySelectorAll("option").forEach(o => { o.textContent = num(o.value); });
   document.title = d.sign;
   Object.assign($("#lang"), { textContent: ar ? "English" : "العربية", lang: ar ? "en" : "ar" });
   const f = $("#mapframe"), n = f.cloneNode(); n.src = d.mapEmbed; f.replaceWith(n); // a new frame keeps the Back button clean
-  say(statusKey); tick(); labelSound();
+  tick(); labelSound();
 }
 
 // opening
@@ -107,17 +105,3 @@ function draw(dt) {
 }
 size(); addEventListener("resize", () => { if (cv.clientWidth !== W || Math.abs(cv.clientHeight - H) > 120) size(); });
 if (!still) { let t = performance.now(); requestAnimationFrame(function loop(n) { draw(Math.min(.05, (n - t) / 1000)); t = n; requestAnimationFrame(loop); }); }
-
-// replies
-$("#form").onsubmit = async e => {
-  e.preventDefault();
-  const b = e.target.querySelector("button");
-  if (!C.rsvpEndpoint) return say("preview");
-  b.disabled = true; say("sending");
-  try {
-    const r = await fetch(C.rsvpEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(e.target) });
-    if (!r.ok) throw 0;
-    say("sent"); e.target.reset();
-  } catch { say("failed"); }
-  b.disabled = false;
-};
