@@ -2,29 +2,11 @@ const C = window.INVITE, $ = s => document.querySelector(s);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
+const text = { ...C, parent0: C.parents?.[0], parent1: C.parents?.[1], sign: `${C.groom} & ${C.bride}` };
 $(".hosts").hidden = !C.parents;
-$("#map").href = C.mapUrl;
-
-// language: English is what index.html already says, Arabic comes from ar.js
-const EN = { play: "Play music", pause: "Pause music" };
-const AR = { ...window.ARABIC, and: "و" };
-const slots = [["i", "textContent"], ["label", "ariaLabel"], ["alt", "alt"], ["title", "title"]];
-for (const [k, prop] of slots) document.querySelectorAll(`[data-${k}]`).forEach(e => { EN[e.dataset[k]] = e[prop]; });
-let lang;
-const t = k => (lang === "ar" ? AR : EN)[k] ?? EN[k];
-const num = n => lang === "ar" ? String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : String(n);
-function setLang(to) {
-  lang = to === "ar" ? "ar" : "en";
-  const ar = lang === "ar", d = { ...C, ...(ar && C.ar) };
-  Object.assign(document.documentElement, { lang, dir: ar ? "rtl" : "ltr" });
-  Object.assign(d, { parent0: d.parents?.[0], parent1: d.parents?.[1], sign: ar ? `${d.groom} و${d.bride}` : `${d.groom} & ${d.bride}` });
-  document.querySelectorAll("[data-t]").forEach(e => { if (d[e.dataset.t]) e.textContent = d[e.dataset.t]; });
-  for (const [k, prop] of slots) document.querySelectorAll(`[data-${k}]`).forEach(e => { e[prop] = t(e.dataset[k]); });
-  document.title = d.sign;
-  Object.assign($("#lang"), { textContent: ar ? "English" : "العربية", lang: ar ? "en" : "ar" });
-  const f = $("#mapframe"), n = f.cloneNode(); n.src = d.mapEmbed; f.replaceWith(n); // a new frame keeps the Back button clean
-  tick(); labelSound();
-}
+document.querySelectorAll("[data-t]").forEach(e => { if (text[e.dataset.t]) e.textContent = text[e.dataset.t]; });
+document.title = text.sign;
+$("#mapframe").src = C.mapEmbed;
 
 // opening
 const intro = $("#intro"), music = $("#music"), sound = $("#sound");
@@ -58,9 +40,9 @@ $("#open").onclick = () => {
 async function setMusic(on) {
   music.volume = .6;
   if (on) { try { await music.play(); } catch { on = false; } } else music.pause();
-  sound.setAttribute("aria-pressed", on); labelSound();
+  sound.setAttribute("aria-pressed", on);
+  sound.setAttribute("aria-label", on ? "Pause music" : "Play music");
 }
-function labelSound() { sound.ariaLabel = t(sound.getAttribute("aria-pressed") === "true" ? "pause" : "play"); }
 sound.onclick = () => setMusic(music.paused);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && !music.paused) { music.pause(); music.dataset.resume = 1; }
@@ -71,16 +53,9 @@ document.addEventListener("visibilitychange", () => {
 const cells = Object.fromEntries([...document.querySelectorAll("[data-c]")].map(e => [e.dataset.c, e]));
 function tick() {
   const m = Math.max(0, Math.floor((new Date(C.dateISO) - Date.now()) / 6e4));
-  cells.d.textContent = num(Math.floor(m / 1440)); cells.h.textContent = num(Math.floor(m / 60) % 24); cells.m.textContent = num(m % 60);
+  cells.d.textContent = Math.floor(m / 1440); cells.h.textContent = Math.floor(m / 60) % 24; cells.m.textContent = m % 60;
 }
-setInterval(tick, 10000);
-
-// a link ending in ?lang=ar opens in Arabic; otherwise the guest's last choice
-let saved; try { saved = localStorage.lang; } catch {}
-setLang(new URLSearchParams(location.search).get("lang") || saved || C.startLang);
-$("#lang").onclick = () => { setLang(lang === "ar" ? "en" : "ar"); try { localStorage.lang = lang; } catch {} };
-let lastY = 0; // the button steps aside while reading down
-addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - lastY) < 6) return; $("#lang").classList.toggle("away", y > lastY && y > 120); lastY = y; }, { passive: true });
+tick(); setInterval(tick, 10000);
 
 // sections rise in
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });

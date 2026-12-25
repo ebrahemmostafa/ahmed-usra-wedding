@@ -4,19 +4,12 @@ window.INVITE = {
   groom: "Ahmed",
   dateISO: "2027-01-02T18:00:00+02:00",   // الساعة 6 مؤقتة، للعد التنازلي بس
   dateLine: "Saturday · 2 January 2027",
+  dateLineAr: "السبت ٢ يناير ٢٠٢٧",
   parents: null,                          // مثلاً ["عيلة العروسة", "عيلة العريس"]
   venue: "The Nile Ritz-Carlton",
+  venueAr: "النيل ريتز كارلتون",
   city: "1113 Nile Corniche, Cairo",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=The+Nile+Ritz-Carlton%2C+Cairo",
+  cityAr: "١١١٣ كورنيش النيل، القاهرة",
   mapEmbed: "https://www.google.com/maps?q=The+Nile+Ritz-Carlton,+Cairo&z=16&hl=en&output=embed",
-  ar: {                                   // نفس البيانات بالعربي
-    bride: "يسرا",
-    groom: "أحمد",
-    dateLine: "السبت · ٢ يناير ٢٠٢٧",
-    venue: "النيل ريتز كارلتون",
-    city: "١١١٣ كورنيش النيل، القاهرة",
-    mapEmbed: "https://www.google.com/maps?q=The+Nile+Ritz-Carlton,+Cairo&z=16&hl=ar&output=embed"
-  },
-  startLang: "en",                        // لغة أول فتحة: "en" أو "ar"
   introVideo: "assets/intro.mp4"          // فيديو فتح الستارة
 };

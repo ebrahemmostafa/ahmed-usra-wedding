@@ -9,17 +9,16 @@
 <meta property="og:image" content="assets/palace.jpg">
 <link rel="preload" as="image" href="assets/curtain.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Cairo:wght@600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="closed">
 <div class="stage">
-  <button class="lang" id="lang" lang="ar">العربية</button>
 
   <div class="intro" id="intro">
     <img class="intro-art" src="assets/curtain.jpg" width="1080" height="1920" alt="">
-    <button class="seal" id="open" data-label="openLabel" aria-label="Open the invitation"><span></span></button>
-    <p class="intro-hint" data-i="hint">Touch the seal</p>
+    <button class="seal" id="open" aria-label="Open the invitation"><span></span></button>
+    <p class="intro-hint">Touch the seal</p>
   </div>
 
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -29,58 +28,51 @@
 
   <main id="main" inert>
     <header class="hero">
-      <img class="hero-art" src="assets/palace.jpg" width="1080" height="1920" data-alt="heroAlt" alt="A grey stone palace and its garden under snow at dusk, in embroidery">
+      <img class="hero-art" src="assets/palace.jpg" width="1080" height="1920" alt="A grey stone palace and its garden under snow at dusk, in embroidery">
       <div class="hero-text">
-        <h1><span data-t="groom">Ahmed</span><i data-i="and">&amp;</i><span data-t="bride">Yousra</span></h1>
+        <h1><span data-t="groom">Ahmed</span><i>&amp;</i><span data-t="bride">Yousra</span></h1>
         <p class="caps" data-t="dateLine">Saturday · 2 January 2027</p>
+        <p class="ar" lang="ar" dir="rtl" data-t="dateLineAr">السبت ٢ يناير ٢٠٢٧</p>
       </div>
     </header>
 
     <section class="letter corners">
       <div class="rise">
-        <p class="lead" data-i="lead">When the garden is quiet under the snow and every window is lit, we will be married. Come in from the cold and celebrate with us.</p>
+        <p class="lead">When the garden is quiet under the snow and every window is lit, we will be married. Come in from the cold and celebrate with us.</p>
         <p class="hosts" hidden><span data-t="parent0"></span><span data-t="parent1"></span></p>
       </div>
-      <div class="count rise" id="count" role="timer" data-label="countLabel" aria-label="Time until the wedding">
-        <div><b data-c="d">0</b><span data-i="days">days</span></div>
-        <div><b data-c="h">0</b><span data-i="hours">hours</span></div>
-        <div><b data-c="m">0</b><span data-i="minutes">minutes</span></div>
+      <div class="count rise" id="count" role="timer" aria-label="Time until the wedding">
+        <div><b data-c="d">0</b><span>days</span></div>
+        <div><b data-c="h">0</b><span>hours</span></div>
+        <div><b data-c="m">0</b><span>minutes</span></div>
       </div>
-    </section>
-
-    <section class="evening">
-      <h2 class="rise" data-i="evening">The Evening</h2>
-      <ol>
-        <li class="rise"><img src="assets/lantern.jpg" width="603" height="689" alt="" loading="lazy"><div><h3 data-i="e1">Welcome</h3><p data-i="e1p">Come in from the cold and find your seat.</p></div></li>
-        <li class="rise"><img src="assets/glasses.jpg" width="583" height="573" alt="" loading="lazy"><div><h3 data-i="e2">Zaffa &amp; toast</h3><p data-i="e2p">We walk in together, then raise a glass.</p></div></li>
-        <li class="rise"><img src="assets/cake.jpg" width="564" height="583" alt="" loading="lazy"><div><h3 data-i="e3">Dinner &amp; cake</h3><p data-i="e3p">Dinner, dancing, and the first slice.</p></div></li>
-      </ol>
     </section>
 
     <section class="place">
       <img class="rise" src="assets/sleigh.jpg" width="765" height="545" alt="" loading="lazy">
       <div class="rise">
         <h2 data-t="venue">The Nile Ritz-Carlton</h2>
+        <p class="ar big" lang="ar" dir="rtl" data-t="venueAr">النيل ريتز كارلتون</p>
         <p class="caps" data-t="city">1113 Nile Corniche, Cairo</p>
-        <iframe class="map" id="mapframe" data-title="mapLabel" title="Map to The Nile Ritz-Carlton, Cairo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <a class="btn" id="map" href="#" target="_blank" rel="noopener" data-i="directions">Get directions</a>
+        <p class="ar" lang="ar" dir="rtl" data-t="cityAr">١١١٣ كورنيش النيل، القاهرة</p>
+        <iframe class="map" id="mapframe" title="Map to The Nile Ritz-Carlton, Cairo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
 
     <section class="dress">
-      <img class="rise" src="assets/attire.jpg" width="555" height="650" data-alt="attireAlt" alt="An embroidered burgundy evening gown beside a grey tuxedo" loading="lazy">
+      <img class="rise" src="assets/attire.jpg" width="555" height="650" alt="An embroidered burgundy evening gown beside a grey tuxedo" loading="lazy">
       <div class="rise">
-        <h2 data-i="dress">Dress Code</h2>
-        <p data-i="dressp">Burgundy and grey, please. Long gowns and formal suits.</p>
-        <ul class="tones"><li style="--c:#5a1226" data-i="c1">Burgundy</li><li style="--c:#8a2f45" data-i="c2">Wine</li><li style="--c:#50565f" data-i="c3">Charcoal</li><li style="--c:#9a9fa8" data-i="c4">Grey</li></ul>
+        <h2>Dress Code</h2>
+        <p>Burgundy and grey, please. Long gowns and formal suits.</p>
+        <ul class="tones"><li style="--c:#5a1226">Burgundy</li><li style="--c:#8a2f45">Wine</li><li style="--c:#50565f">Charcoal</li><li style="--c:#9a9fa8">Grey</li></ul>
       </div>
     </section>
 
     <section class="asks">
-      <h2 class="rise" data-i="asks">Two Kind Requests</h2>
+      <h2 class="rise">Two Kind Requests</h2>
       <div class="rise">
-        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="25" r="8"/><path d="M19 47c1-9 6-13 13-13s12 4 13 13M29 17c0-4 5-4 5-1M12.500 12.500l39 39"/></svg><h3 data-i="a1">Adults only</h3><p data-i="a1p">We love your little ones, but this evening is for grown-ups.</p></div>
-        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M17 25h7l3-5h10l3 5h7v18H17z"/><circle cx="32" cy="33.500" r="6"/><path d="M12.500 12.500l39 39"/></svg><h3 data-i="a2">No photography</h3><p data-i="a2p">Please keep phones and cameras away and enjoy the night with us.</p></div>
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="25" r="8"/><path d="M19 47c1-9 6-13 13-13s12 4 13 13M29 17c0-4 5-4 5-1M12.500 12.500l39 39"/></svg><h3>Adults only</h3><p>We love your little ones, but this evening is for grown-ups.</p></div>
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M17 25h7l3-5h10l3 5h7v18H17z"/><circle cx="32" cy="33.500" r="6"/><path d="M12.500 12.500l39 39"/></svg><h3>No photography</h3><p>Please keep phones and cameras away and enjoy the night with us.</p></div>
       </div>
     </section>
 
@@ -92,7 +84,6 @@
 </div>
 <audio id="music" src="assets/music.m4a" loop preload="none"></audio>
 <script src="config.js"></script>
-<script src="ar.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
