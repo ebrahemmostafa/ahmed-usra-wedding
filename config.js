@@ -6,8 +6,8 @@ window.INVITE = {
   invite: "Cordially invite you to celebrate their wedding",
   day: "Saturday", month: "January", date: "2nd", year: "2027",
   kindly: "Kindly Join Us",
-  time: "6:00 PM",  // لو اتغيرت غيّر السطر العربي اللي تحت كمان
-  dateLineAr: "السبت ٢ يناير ٢٠٢٧ - الساعة ٦ مساءً",
+  time: "8:00 PM",  // لو اتغيرت غيّر السطر العربي اللي تحت كمان
+  dateLineAr: "السبت ٢ يناير ٢٠٢٧ - الساعة ٨ مساءً",
   town: "Cairo",
   venue: "The Nile Ritz-Carlton",
   venueAr: "النيل ريتز كارلتون",
