@@ -14,5 +14,6 @@ window.INVITE = {
   city: "1113 Nile Corniche, Cairo",
   cityAr: "١١١٣ كورنيش النيل، القاهرة",
   closing: "We can’t wait to celebrate with you",
+  closingAr: "ننتظركم لتكتمل فرحتنا",
   introVideo: "assets/intro.mp4"          // فيديو فتح الستارة
 };

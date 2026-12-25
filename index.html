@@ -9,7 +9,7 @@
 <meta property="og:image" content="assets/palace.jpg">
 <link rel="preload" as="image" href="assets/curtain.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa&family=Cairo:wght@600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa&family=Cairo:wght@400..600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="closed">
@@ -18,7 +18,7 @@
   <div class="intro" id="intro">
     <img class="intro-art" src="assets/curtain.jpg" width="1080" height="1920" alt="">
     <button class="seal" id="open" aria-label="Open the invitation"><span></span></button>
-    <p class="intro-hint">Touch the seal</p>
+    <p class="intro-hint">Touch the seal<span lang="ar" dir="rtl">المسوا الختم لفتح الدعوة</span></p>
   </div>
 
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -47,8 +47,9 @@
       <img class="rise" src="assets/sleigh.jpg" width="765" height="545" alt="" loading="lazy">
       <div class="rise">
         <h2>The Venue</h2>
+        <p class="ar big" lang="ar" dir="rtl">مكان الحفل</p>
         <p class="venue" data-t="venue">The Nile Ritz-Carlton</p>
-        <p class="ar big" lang="ar" dir="rtl" data-t="venueAr">النيل ريتز كارلتون</p>
+        <p class="ar venue-ar" lang="ar" dir="rtl" data-t="venueAr">النيل ريتز كارلتون</p>
         <p class="caps" data-t="city">1113 Nile Corniche, Cairo</p>
         <p class="ar" lang="ar" dir="rtl" data-t="cityAr">١١١٣ كورنيش النيل، القاهرة</p>
       </div>
@@ -58,16 +59,21 @@
       <img class="rise" src="assets/attire.jpg" width="555" height="650" alt="An embroidered burgundy evening gown beside a grey tuxedo" loading="lazy">
       <div class="rise">
         <h2>Dress Code</h2>
+        <p class="ar big" lang="ar" dir="rtl">ملابس الحفل</p>
         <p>Burgundy and grey, please. Long gowns and formal suits.</p>
-        <ul class="tones"><li style="--c:#5a1226">Burgundy</li><li style="--c:#8a2f45">Wine</li><li style="--c:#50565f">Charcoal</li><li style="--c:#9a9fa8">Grey</li></ul>
+        <p class="ar" lang="ar" dir="rtl">نتمنى حضوركم بالنبيتي والرمادي، فساتين طويلة وبدل رسمية.</p>
+        <ul class="tones"><li style="--c:#5a1226">Burgundy<span lang="ar" dir="rtl">نبيتي</span></li><li style="--c:#8a2f45">Wine<span lang="ar" dir="rtl">خمري</span></li><li style="--c:#50565f">Charcoal<span lang="ar" dir="rtl">فحمي</span></li><li style="--c:#9a9fa8">Grey<span lang="ar" dir="rtl">رمادي</span></li></ul>
       </div>
     </section>
 
     <section class="asks">
-      <h2 class="rise">Two Kind Requests</h2>
+      <div class="rise head">
+        <h2>Two Kind Requests</h2>
+        <p class="ar big" lang="ar" dir="rtl">رجاء خاص</p>
+      </div>
       <div class="rise">
-        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="25" r="8"/><path d="M19 47c1-9 6-13 13-13s12 4 13 13M29 17c0-4 5-4 5-1M12.500 12.500l39 39"/></svg><h3>Adults only</h3><p>We love your little ones, but this evening is for grown-ups.</p></div>
-        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M17 25h7l3-5h10l3 5h7v18H17z"/><circle cx="32" cy="33.500" r="6"/><path d="M12.500 12.500l39 39"/></svg><h3>No photography</h3><p>Please keep phones and cameras away and enjoy the night with us.</p></div>
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="25" r="8"/><path d="M19 47c1-9 6-13 13-13s12 4 13 13M29 17c0-4 5-4 5-1M12.500 12.500l39 39"/></svg><h3>Adults only</h3><p class="ar sub" lang="ar" dir="rtl">للكبار فقط</p><p>We love your little ones, but this evening is for grown-ups.</p><p class="ar" lang="ar" dir="rtl">نحب صغاركم كثيرًا، لكن هذه الأمسية للكبار.</p></div>
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M17 25h7l3-5h10l3 5h7v18H17z"/><circle cx="32" cy="33.500" r="6"/><path d="M12.500 12.500l39 39"/></svg><h3>No photography</h3><p class="ar sub" lang="ar" dir="rtl">بدون تصوير</p><p>Please keep phones and cameras away and enjoy the night with us.</p><p class="ar" lang="ar" dir="rtl">نرجو ترك الهواتف والكاميرات جانبًا والاستمتاع بالليلة معنا.</p></div>
       </div>
     </section>
 
@@ -75,8 +81,11 @@
       <img src="assets/palace.jpg" width="1080" height="1920" alt="" loading="lazy">
       <div class="bye">
         <p data-t="closing">We can’t wait to celebrate with you</p>
+        <p class="ar" lang="ar" dir="rtl" data-t="closingAr">ننتظركم لتكتمل فرحتنا</p>
+        <p class="names-ar" lang="ar" dir="rtl" role="img" aria-label="أحمد ويسرا"><span>أحم&zwj;</span><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M-2 23C25 32 75 32 102 23V30C75 43 25 43-2 30Z"/></svg><span>&zwj;د</span><i>و</i><span>يس&zwj;</span><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M-2 23C25 32 75 32 102 23V30C75 43 25 43-2 30Z"/></svg><span>&zwj;را</span></p>
         <p class="sign" data-t="sign">Ahmed &amp; Yousra</p>
         <p class="caps" data-t="whenLine">Saturday, 2nd January 2027 · 6:00 PM</p>
+        <p class="ar" lang="ar" dir="rtl" data-t="dateLineAr">السبت ٢ يناير ٢٠٢٧ - الساعة ٦ مساءً</p>
       </div>
     </footer>
   </main>
